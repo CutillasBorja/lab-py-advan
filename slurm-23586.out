@@ -1,0 +1,29 @@
+Intel(R) Parallel Studio XE 2020 Update 2 for Linux*
+Copyright 2009-2020 Intel Corporation.
+JobID: 23586
+Nodo: mendel
+Directorio: /home/alumno03/lab-py-advan
+SLURM_CPUS_PER_TASK: 1
+NUMBA_NUM_THREADS: 1
+N: 50000 | LENGTH: 3000
+Ejecutando con N= 50000, LENGTH= 3000
+50000 sequences of length 3000
+(50000, 3000)
+(50000,)
+Sequential encode and GC content     0.978 s
+encoded array: (50000, 3000) uint8 | mean GC: 0.5
+
+  multiprocessing.Pool (1 procesos)  
+MP Pool encode+GC (1 cores)          1.810 s
+encoded array: (50000, 3000) uint8 | mean GC: 0.5
+Coincide con secuencial: True
+
+  Numba Parallel (1 hilos)  
+Convsersion seqs -> uint8            0.140 s
+Numba Parallel (1 cores)             0.186 s
+encoded array: (50000, 3000) uint8  | mean GC:  0.5
+Coincide con secuencial:  True
+
+real	0m12,909s
+user	0m5,282s
+sys	0m1,690s
